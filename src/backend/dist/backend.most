@@ -1,0 +1,114 @@
+// Version: 1.0.0
+type Amenity__515257873 =
+  {
+    #covered;
+    #evCharging;
+    #handicapped;
+    #security;
+    #twentyFourHours;
+    #valetParking
+  };
+type AuditAction__595905663 =
+  {
+    #reservationCancelled : {reservationId : ReservationId__879094814};
+    #reservationConfirmed : {reservationId : ReservationId__879094814};
+    #reservationCreated :
+      {reservationId : ReservationId__879094814; spotId : SpotId__572040755};
+    #roleChanged : {newRole : Text; target : UserId__158757552};
+    #spotCreated : {spotId : SpotId__572040755};
+    #spotToggled : {isActive : Bool; spotId : SpotId__572040755};
+    #spotUpdated : {spotId : SpotId__572040755}
+  };
+type AuditEntry__60967837 =
+  {
+    action : AuditAction__595905663;
+    id : Nat;
+    initiator : UserId__158757552;
+    timestamp : Timestamp__301639476
+  };
+type AvailabilityStatus__484913956 = {#available; #maintenance; #occupied};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type ParkingSpotInternal__357780399 =
+  {
+    var amenities : [Amenity__515257873];
+    var availableSpots : Nat;
+    createdAt : Timestamp__301639476;
+    id : SpotId__572040755;
+    var isActive : Bool;
+    var latitude : Float;
+    var longitude : Float;
+    var name : Text;
+    ownerId : UserId__158757552;
+    var photoUrls : [Text];
+    var pricePerHour : Float;
+    var status : AvailabilityStatus__484913956;
+    var totalSpots : Nat;
+    var updatedAt : Timestamp__301639476
+  };
+type RateLimitEntry__256567683 =
+  {var callCount : Nat; var windowStart : Timestamp__301639476};
+type ReservationId__879094814 = Nat;
+type ReservationInternal__512122410 =
+  {
+    createdAt : Timestamp__301639476;
+    endTime : Timestamp__301639476;
+    id : ReservationId__879094814;
+    spotId : SpotId__572040755;
+    startTime : Timestamp__301639476;
+    var status : ReservationStatus__703841619;
+    var stripePaymentIntentId : ?Text;
+    totalPrice : Float;
+    var updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type ReservationStatus__703841619 =
+  {#active; #cancelled; #completed; #confirmed; #pending};
+type SpotId__572040755 = Nat;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable auditEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AuditEntry__60967837]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextAuditId : {var val : Nat};
+  stable nextReservationId : {var val : Nat};
+  stable nextSpotId : {var val : Nat};
+  stable rateLimits :
+    {
+      var root : Node__46230540<UserId__158757552, RateLimitEntry__256567683>;
+      var size : Nat__490723111
+    };
+  stable reservations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ReservationInternal__512122410]];
+      var elementIndex : Nat__490723111
+    };
+  stable spots :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ParkingSpotInternal__357780399]];
+      var elementIndex : Nat__490723111
+    }
+};

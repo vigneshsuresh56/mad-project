@@ -1,0 +1,145 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type UpdateSpotRequest = 
+ record {
+   amenities: vec Amenity;
+   id: SpotId;
+   latitude: float64;
+   longitude: float64;
+   name: text;
+   photoUrls: vec text;
+   pricePerHour: float64;
+   totalSpots: nat;
+ };
+type Timestamp = int;
+type SpotId = nat;
+type SearchSpotsRequest = 
+ record {
+   amenities: vec Amenity;
+   latitude: opt float64;
+   longitude: opt float64;
+   maxPrice: opt float64;
+   radiusKm: opt float64;
+ };
+type ReservationStatus = 
+ variant {
+   active;
+   cancelled;
+   completed;
+   confirmed;
+   pending;
+ };
+type ReservationId = nat;
+type Reservation = 
+ record {
+   createdAt: Timestamp;
+   endTime: Timestamp;
+   id: ReservationId;
+   spotId: SpotId;
+   startTime: Timestamp;
+   status: ReservationStatus;
+   stripePaymentIntentId: opt text;
+   totalPrice: float64;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type ParkingSpot = 
+ record {
+   amenities: vec Amenity;
+   availableSpots: nat;
+   createdAt: Timestamp;
+   id: SpotId;
+   isActive: bool;
+   latitude: float64;
+   longitude: float64;
+   name: text;
+   ownerId: UserId;
+   photoUrls: vec text;
+   pricePerHour: float64;
+   status: AvailabilityStatus;
+   totalSpots: nat;
+   updatedAt: Timestamp;
+ };
+type CreateSpotRequest = 
+ record {
+   amenities: vec Amenity;
+   latitude: float64;
+   longitude: float64;
+   name: text;
+   photoUrls: vec text;
+   pricePerHour: float64;
+   totalSpots: nat;
+ };
+type CreateReservationRequest = 
+ record {
+   durationHours: nat;
+   spotId: SpotId;
+   startTime: Timestamp;
+ };
+type AvailabilityStatus = 
+ variant {
+   available;
+   maintenance;
+   occupied;
+ };
+type AuditEntry = 
+ record {
+   action: AuditAction;
+   id: nat;
+   initiator: UserId;
+   timestamp: Timestamp;
+ };
+type AuditAction = 
+ variant {
+   reservationCancelled: record {reservationId: ReservationId;};
+   reservationConfirmed: record {reservationId: ReservationId;};
+   reservationCreated: record {
+                         reservationId: ReservationId;
+                         spotId: SpotId;
+                       };
+   roleChanged: record {
+                  newRole: text;
+                  target: UserId;
+                };
+   spotCreated: record {spotId: SpotId;};
+   spotToggled: record {
+                  isActive: bool;
+                  spotId: SpotId;
+                };
+   spotUpdated: record {spotId: SpotId;};
+ };
+type Amenity = 
+ variant {
+   covered;
+   evCharging;
+   handicapped;
+   security;
+   twentyFourHours;
+   valetParking;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  assignUserRole: (target: UserId, role: UserRole) -> ();
+  cancelReservation: (reservationId: ReservationId) -> (Reservation);
+  confirmReservation: (reservationId: ReservationId, stripePaymentIntentId:
+   text) -> (Reservation);
+  createReservation: (req: CreateReservationRequest) -> (Reservation);
+  createSpot: (req: CreateSpotRequest) -> (ParkingSpot);
+  getAuditLog: () -> (vec AuditEntry) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getMySpots: () -> (vec ParkingSpot) query;
+  getPartnerBookings: (spotId: SpotId) -> (vec Reservation);
+  getSpot: (id: SpotId) -> (opt ParkingSpot) query;
+  getUserReservations: () -> (vec Reservation) query;
+  getUserRole: (target: UserId) -> (UserRole) query;
+  isCallerAdmin: () -> (bool) query;
+  searchSpots: (req: SearchSpotsRequest) -> (vec ParkingSpot);
+  toggleSpotActive: (spotId: SpotId) -> (ParkingSpot);
+  updateSpot: (req: UpdateSpotRequest) -> (ParkingSpot);
+}

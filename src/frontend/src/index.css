@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --font-body: "General Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.75rem;
+
+    --background: 0.98 0 0;
+    --foreground: 0.12 0 0;
+    --card: 0.96 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 0.96 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.52 0.18 142;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.6 0.16 174;
+    --secondary-foreground: 0.98 0 0;
+    --muted: 0.92 0 0;
+    --muted-foreground: 0.45 0 0;
+
+    --accent: 0.65 0.24 87;
+    --accent-foreground: 0.15 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0 0;
+    --input: 0.9 0 0;
+    --ring: 0.52 0.18 142;
+
+    --chart-1: 0.52 0.18 142;
+    --chart-2: 0.6 0.16 174;
+    --chart-3: 0.65 0.24 87;
+    --chart-4: 0.55 0.22 25;
+    --chart-5: 0.48 0.14 256;
+
+    --sidebar: 0.95 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.52 0.18 142;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.92 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.52 0.18 142;
+  }
+
+  .dark {
+    --background: 0.1 0 0;
+    --foreground: 0.96 0 0;
+    --card: 0.14 0 0;
+    --card-foreground: 0.96 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.96 0 0;
+
+    --primary: 0.62 0.21 142;
+    --primary-foreground: 0.1 0 0;
+
+    --secondary: 0.7 0.19 174;
+    --secondary-foreground: 0.1 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.75 0.28 87;
+    --accent-foreground: 0.1 0 0;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.1 0 0;
+
+    --border: 0.25 0 0;
+    --input: 0.25 0 0;
+    --ring: 0.75 0.28 87;
+
+    --chart-1: 0.62 0.21 142;
+    --chart-2: 0.7 0.19 174;
+    --chart-3: 0.75 0.28 87;
+    --chart-4: 0.65 0.19 22;
+    --chart-5: 0.58 0.17 256;
+
+    --sidebar: 0.12 0 0;
+    --sidebar-foreground: 0.96 0 0;
+    --sidebar-primary: 0.62 0.21 142;
+    --sidebar-primary-foreground: 0.1 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.85 0 0;
+    --sidebar-border: 0.25 0 0;
+    --sidebar-ring: 0.75 0.28 87;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .gradient-hero {
+    @apply bg-gradient-to-br from-primary via-secondary to-accent;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+
+  .card-elevated {
+    @apply shadow-lg border border-white/10;
+  }
+
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-lg;
+  }
+
+  .pulse-subtle {
+    animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-subtle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .float-pin {
+    animation: float-pin 6s ease-in-out infinite;
+  }
+  .float-pin-delay-1 {
+    animation: float-pin 7s ease-in-out 1s infinite;
+  }
+  .float-pin-delay-2 {
+    animation: float-pin 8s ease-in-out 2.5s infinite;
+  }
+  .float-pin-delay-3 {
+    animation: float-pin 6.5s ease-in-out 0.8s infinite;
+  }
+  .float-pin-delay-4 {
+    animation: float-pin 9s ease-in-out 1.8s infinite;
+  }
+
+  @keyframes float-pin {
+    0%,
+    100% {
+      transform: translateY(0px) scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translateY(-14px) scale(1.08);
+      opacity: 1;
+    }
+  }
+
+  .counter-up {
+    animation: counter-reveal 0.6s ease-out forwards;
+  }
+
+  @keyframes counter-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .mesh-gradient {
+    background: radial-gradient(
+        ellipse 80% 60% at 20% 40%,
+        oklch(0.62 0.21 142 / 0.18) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 80% 20%,
+        oklch(0.7 0.19 174 / 0.14) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 50% 60% at 60% 80%,
+        oklch(0.75 0.28 87 / 0.1) 0%,
+        transparent 50%
+      );
+  }
+
+  .shine-text {
+    background-size: 200% auto;
+    animation: shine 4s linear infinite;
+  }
+
+  @keyframes shine {
+    to {
+      background-position: 200% center;
+    }
+  }
+}

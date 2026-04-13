@@ -1,0 +1,23 @@
+{
+  "overview": "Smart Parking Locator — a modern web app that helps users find, reserve, and pay for parking spots in real time. Features a stunning landing page, interactive map view, user accounts, reservations with Stripe payments, and a partner dashboard for parking lot owners.",
+  "features": [
+    "Attractive landing page with hero, features, pricing, and testimonials",
+    "User authentication via Internet Identity with role-based access control",
+    "Interactive map with real-time parking spot availability",
+    "Search and filter spots by location, price, and amenities",
+    "Parking reservations with Stripe checkout and QR code confirmation",
+    "Partner dashboard for parking lot owners to manage spots and view revenue",
+    "Secure backend with authentication enforcement, rate limiting, and audit logging",
+    "Fully responsive design with light/dark mode support"
+  ],
+  "category": "productivity",
+  "tags": [
+    "parking",
+    "maps",
+    "reservations",
+    "payments",
+    "smart-city",
+    "productivity"
+  ],
+  "last_updated": "2026-04-12T14:03:39.865Z"
+}
